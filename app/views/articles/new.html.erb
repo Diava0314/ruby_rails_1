@@ -1,0 +1,30 @@
+<div class="main-container">
+  <h1 class="title">Blog de notas</h1>
+  <h2 class="title">Agregar nueva nota</h2>
+
+  <% if @article.errors.any? %>
+  <div class="btn-danger" style="margin-bottom: 20px;">
+    <strong>¡Alerta del Guardia!: </strong><%=
+    @article.errors.full_messages.join(", ") %>
+  </div>
+
+<% end %>
+
+ <%=form_with model: @article do |form|%>
+  <div>
+     <%=form.label :title, "Nombre de la nueva nota"%>
+     <br>
+     <%= form.text_field :title, class: "form-input" %>
+     <br>
+     <br>
+     <%= form.label :body, "Escribe tu nota aquí"%>
+     <br>
+     <%= form.text_area :body, class: "form-input" %>
+     <br>
+ </div>
+ <br>
+ <div>
+     <%= form.submit "Guardar", class: "btn-primary" %>   
+ </div>
+ <%end%>
+</div>

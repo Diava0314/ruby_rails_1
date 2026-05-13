@@ -1,0 +1,124 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+     --primary: #6366f1;
+     --primary-hover: #4f46e5;
+     --danger: #ef4444;
+     --danger-hover: #dc2626;
+     --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+body {
+     margin: 0;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background: var(--bg-gradient);
+     min-height: 100vh;
+     padding: 40px;
+     color: #333;
+}
+
+.main-container {
+     max-width: 800px;
+     margin: 0 auto;
+     background: rgba(255, 255, 255, 0.6);
+     backdrop-filter: blur(12px);
+     padding: 40px;
+     border-radius: 20px;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+     text-align: center;
+     color: #1f2937;
+     font-size: 2.5rem;
+     margin-bottom: 30px;
+}
+
+.btn-primary,
+.btn-danger {
+     padding: 10px 20px;
+     border-radius: 8px;
+     border: none;
+     font-weight: bold;
+     cursor: pointer;
+     text-decoration: none;
+     display: inline-block;
+     transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+     background: var(--primary);
+     color: white;
+
+}
+
+.btn-primary:hover {
+     background: var(--primary-hover);
+     transform: translateY(-2px);
+     box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+.enter-notes {
+     text-decoration: none;
+
+}
+
+.enter-notes:hover {
+     text-decoration: underline;
+     cursor: pointer;
+}
+
+.btn-danger {
+     background: var(--danger);
+     color: white;
+}
+
+.btn-danger:hover {
+     background: var(--danger-hover);
+     transform: translateY(-2px);
+     box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+}
+
+.form-input {
+     width: 100%;
+     padding: 12px;
+     margin-top: 8px;
+     border-radius: 8px;
+     border: 1px solid #ccc;
+     font-size: 1rem;
+}
+
+/* Quita los puntitos aburridos de la lista */
+.notes-list {
+     list-style: none;
+     padding: 0;
+}
+
+/* Tarjeta individual de cada nota alineada horizontalmente */
+.note-item {
+     display: flex;
+     justify-content: space-between;
+     /* Empuja el titulo a la izquierda y botones a la derecha */
+     align-items: center;
+     /* Los centra perfectamente a lo alto */
+     background: rgba(255, 255, 255, 0.5);
+     padding: 15px 20px;
+     border-radius: 10px;
+     margin-bottom: 15px;
+}
+
+/* Caja especial para agrupar botones de forma horizontal */
+.note-actions {
+     display: flex;
+     gap: 10px;
+     /* Crea un espacio elegante entre los botones */
+}

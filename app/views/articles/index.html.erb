@@ -1,0 +1,21 @@
+<div class="main-container">
+
+<h1 class="title">Blog de notas</h1>
+
+<p>Tienes un total de <%= @articles.count %> notas</p>
+
+<ul class="notes-list">
+     <%@articles.each do |article|%>
+     <li class="note-item">
+          <strong> <%= link_to article.title, "/articles/#{article.id}", class: "enter-notes"%> </strong>
+          <div class="note-actions">
+               <%= button_to "Eliminar", "/articles/#{article.id}", method: :delete, class: "btn-danger" %>
+               <%= link_to "Editar", "/articles/#{article.id}/edit", method: :get, class: "btn-primary"  %>
+          </div>     
+     </li>
+     <%end%> 
+</ul>
+
+<p><%= link_to "Agregar nueva nota", "/articles/new", class: "btn-primary" %></p>
+
+</div>
